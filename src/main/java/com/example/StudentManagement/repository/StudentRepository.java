@@ -1,10 +1,13 @@
 package com.example.StudentManagement.repository;
 
+import java.util.List;
+
 import org.springframework.data.jpa.repository.JpaRepository;
 import com.example.StudentManagement.entity.Student;
 
 public interface StudentRepository extends JpaRepository<Student, Integer> {
 
+	List<Student> findByNameContainingIgnoreCase(String name);
 }
 
 //It provides methods such as:

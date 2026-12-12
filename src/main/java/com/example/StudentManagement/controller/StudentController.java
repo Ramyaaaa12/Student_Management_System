@@ -32,6 +32,11 @@ public class StudentController {
     public List<Student> getAllStudents() {
         return studentService.getAllStudents();
     }
+    
+    @GetMapping("/search")
+    public List<Student> searchStudentsByName(@RequestParam String name) {
+        return studentService.searchStudentsByName(name);
+    }
 
     // Get student by ID
     @GetMapping("/{id}")
