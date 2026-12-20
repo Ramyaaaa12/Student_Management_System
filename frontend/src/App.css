@@ -1,0 +1,747 @@
+
+/* =========================
+   GLOBAL STYLES
+========================= */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100vh;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.app {
+  display: flex;
+  flex-direction: row;
+  width: 100%;
+  min-height: 100vh;
+  margin: 0;
+  background: #f1f5f9;
+}
+
+/* =========================
+   SIDEBAR
+========================= */
+
+.sidebar {
+  width: 250px;
+  min-width: 250px;
+  background: #172554;
+  color: white;
+  padding: 30px 20px;
+}
+
+.sidebar h2 {
+  font-size: 30px;
+  letter-spacing: 2px;
+  margin-bottom: 5px;
+  color: white;
+}
+
+.sidebar h3 {
+  font-size: 13px;
+  font-weight: 400;
+  color: #cbd5e1;
+  margin-bottom: 40px;
+}
+
+.sidebar nav {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sidebar nav p {
+  padding: 14px 16px;
+  border-radius: 8px;
+  color: #e2e8f0;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.sidebar nav p:hover {
+  background: #1e40af;
+  color: white;
+}
+
+.sidebar nav a {
+  display: block;
+  padding: 14px 16px;
+  border-radius: 8px;
+  color: #e2e8f0;
+  text-decoration: none;
+  transition: 0.2s ease;
+}
+
+.sidebar nav a:hover {
+  background: #1e40af;
+  color: white;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+.student-form,
+.student-list {
+  scroll-margin-top: 25px;
+}
+
+/* =========================
+   MAIN CONTENT
+========================= */
+
+.main-content {
+  flex: 1;
+  min-width: 0;
+  width: calc(100% - 250px);
+  padding: 30px 40px;
+  background: #f1f5f9;
+}
+
+.main-content > h1 {
+  font-size: 28px;
+  color: #172554;
+  margin-bottom: 8px;
+}
+
+.main-content > p {
+  color: #64748b;
+  margin-bottom: 25px;
+}
+
+/* =========================
+   DASHBOARD CARDS
+========================= */
+
+.dashboard-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(200px, 1fr));
+  gap: 22px;
+  margin: 25px 0;
+  max-width: 750px;
+}
+
+.card {
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+}
+
+.card h3 {
+  color: #64748b;
+  font-size: 15px;
+  font-weight: 500;
+  margin-bottom: 15px;
+}
+
+.card h2 {
+  color: #1d4ed8;
+  font-size: 34px;
+}
+
+.top-navbar {
+  width: 100%;
+  min-height: 85px;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 28px;
+  margin: 0 0 28px 0;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+}
+
+.top-navbar > div:first-child {
+  flex: 1;
+  min-width: 0;
+}
+
+.top-navbar h1 {
+  font-size: 23px;
+  color: #172554;
+  margin-bottom: 5px;
+}
+
+.top-navbar p {
+  color: #64748b;
+  font-size: 14px;
+}
+
+.admin-profile {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.admin-profile button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.admin-avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #dbeafe;
+  color: #1d4ed8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+}
+
+/* PROFILE BUTTON */
+
+.admin-profile button:first-of-type {
+  background-color: #eaf1ff;
+  color: #2563eb;
+  border: 1px solid #c7d7fe;
+}
+
+.admin-profile button:first-of-type:hover {
+  background-color: #2563eb;
+  color: white;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(37, 99, 235, 0.2);
+}
+
+/* LOGOUT BUTTON */
+
+.admin-profile button:last-of-type {
+  background-color: #fff1f2;
+  color: #e11d48;
+  border: 1px solid #fecdd3;
+}
+
+.admin-profile button:last-of-type:hover {
+  background-color: #e11d48;
+  color: white;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(225, 29, 72, 0.2);
+}
+
+/* BUTTON CLICK EFFECT */
+
+.admin-profile button:active {
+  transform: scale(0.96);
+}
+
+/* KEYBOARD ACCESSIBILITY */
+
+.admin-profile button:focus-visible {
+  outline: 3px solid #93c5fd;
+  outline-offset: 3px;
+}
+
+.admin-profile h4 {
+  color: #172554;
+  font-size: 14px;
+}
+
+.admin-profile span {
+  color: #64748b;
+  font-size: 12px;
+}
+
+/* =========================
+   CHART AND DEPARTMENT TABLE
+========================= */
+
+.student-lst,
+.student-list1 {
+  background: white;
+  padding: 25px;
+  margin: 25px 0;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+  overflow-x: auto;
+}
+
+.student-lst h2,
+.student-list1 h2 {
+  font-size: 19px;
+  margin-bottom: 22px;
+  color: #172554;
+}
+
+.student-lst table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+/* =========================
+   ADD / UPDATE STUDENT FORM
+========================= */
+
+.student-form {
+  background: white;
+  padding: 30px;
+  margin: 25px 0;
+  max-width: 650px;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+}
+
+.student-form h2 {
+  font-size: 21px;
+  color: #172554;
+  margin-bottom: 25px;
+}
+
+.student-form label {
+  display: block;
+  margin: 18px 0 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #475569;
+}
+
+.student-form input,
+.student-form select {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  background: white;
+  color: #1e293b;
+  outline: none;
+}
+
+.student-form input:focus,
+.student-form select:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+/* =========================
+   BUTTONS
+========================= */
+
+.student-form button,
+.search-box button,
+.student-list button,
+.pagination button,
+.student-modal button {
+  padding: 11px 17px;
+  border: none;
+  border-radius: 7px;
+  background: #1d4ed8;
+  color: white;
+  font-weight: 500;
+}
+
+.student-form button {
+  margin-top: 22px;
+}
+
+.student-form button:hover,
+.search-box button:hover,
+.student-list button:hover,
+.pagination button:not(:disabled):hover,
+.student-modal button:hover {
+  background: #1e40af;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.cancel-button {
+  margin-left: 10px;
+  padding: 11px 17px;
+  background: #64748b;
+  color: white;
+  border: none;
+  border-radius: 7px;
+}
+
+.cancel-button:hover {
+  background: #475569;
+}
+
+/* =========================
+   STUDENT LIST
+========================= */
+
+.student-list {
+  background: white;
+  padding: 25px;
+  margin-top: 28px;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+  overflow-x: auto;
+}
+
+.student-list h2 {
+  color: #172554;
+  font-size: 21px;
+  margin-bottom: 20px;
+}
+
+/* Export button */
+
+.student-list > button {
+  margin-bottom: 20px;
+  background: #0f766e;
+}
+
+.student-list > button:hover {
+  background: #115e59;
+}
+
+/* =========================
+   SEARCH
+========================= */
+
+.search-box {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 22px;
+}
+
+.search-box input {
+  flex: 1;
+  min-width: 200px;
+  padding: 12px 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  outline: none;
+}
+
+.search-box input:focus {
+  border-color: #2563eb;
+}
+
+/* =========================
+   FILTER AND SORTING
+========================= */
+
+.filter-controls,
+.sorting-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.filter-controls label,
+.sorting-controls label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #475569;
+}
+
+.filter-controls select,
+.sorting-controls select {
+  min-width: 140px;
+  padding: 10px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  background: white;
+  color: #334155;
+  outline: none;
+}
+
+/* =========================
+   STUDENT TABLE
+========================= */
+
+.student-list table {
+  width: 100%;
+  min-width: 700px;
+  border-collapse: collapse;
+}
+
+.student-list th,
+.student-list td {
+  padding: 15px;
+  text-align: left;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.student-list th {
+  background: #eff6ff;
+  color: #1e3a8a;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+.student-list td {
+  font-size: 14px;
+  color: #475569;
+}
+
+.student-list tbody tr:hover {
+  background: #f8fafc;
+}
+
+.student-list td button {
+  padding: 7px 11px;
+  margin: 3px;
+  font-size: 12px;
+}
+
+.student-list td button:last-child {
+  background: #dc2626;
+}
+
+.student-list td button:last-child:hover {
+  background: #b91c1c;
+}
+
+/* =========================
+   PAGINATION
+========================= */
+
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin-top: 25px;
+  color: #475569;
+}
+
+.pagination button {
+  min-width: 95px;
+}
+
+.pagination button:disabled {
+  background: #cbd5e1;
+}
+
+.pagination span {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* =========================
+   MESSAGES
+========================= */
+
+.message {
+  padding: 14px 18px;
+  margin-bottom: 20px;
+  border-radius: 8px;
+  font-weight: 500;
+}
+
+.message.success {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.message.error {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+/* =========================
+   LOADING AND EMPTY STATE
+========================= */
+
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 35px;
+  color: #64748b;
+}
+
+.spinner {
+  width: 35px;
+  height: 35px;
+  border: 4px solid #e2e8f0;
+  border-top: 4px solid #2563eb;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 45px 20px;
+  background: #f8fafc;
+  border-radius: 9px;
+  color: #64748b;
+}
+
+.empty-state h3 {
+  color: #172554;
+  margin-bottom: 10px;
+}
+
+/* =========================
+   STUDENT DETAILS MODAL
+========================= */
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  z-index: 1000;
+}
+
+.student-modal {
+  background: white;
+  padding: 30px;
+  border-radius: 14px;
+  width: 100%;
+  max-width: 450px;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+}
+
+.student-modal h2 {
+  color: #172554;
+  margin-bottom: 22px;
+}
+
+.student-modal p {
+  margin: 15px 0;
+  color: #475569;
+}
+
+.student-modal button {
+  margin-top: 18px;
+}
+
+/* =========================
+   RESPONSIVE DESIGN
+========================= */
+
+@media (max-width: 900px) {
+  .sidebar {
+    width: 210px;
+    min-width: 210px;
+  }
+
+  .main-content {
+    padding: 25px;
+  }
+}
+
+@media (max-width: 600px) {
+  .top-navbar {
+    flex-direction: row;
+    padding: 15px;
+    gap: 10px;
+  }
+
+  .top-navbar h1 {
+    font-size: 17px;
+  }
+
+  .admin-profile {
+    gap: 6px;
+  }
+}
+
+@media (max-width: 768px) {
+  .app {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    min-width: 0;
+    padding: 20px;
+  }
+
+  .sidebar h2 {
+    font-size: 25px;
+  }
+
+  .sidebar h3 {
+    margin-bottom: 18px;
+  }
+
+  .sidebar nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+
+  .sidebar nav p {
+    padding: 10px 12px;
+  }
+
+  .main-content {
+    width: 20px;
+    padding: 20px;
+  }
+
+  .main-content > h1 {
+    font-size: 23px;
+  }
+
+  .dashboard-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .student-form {
+    max-width: 100%;
+  }
+
+  .search-box {
+    flex-direction: column;
+  }
+
+  .search-box input {
+    width: 100%;
+  }
+
+  .filter-controls,
+  .sorting-controls {
+    align-items: flex-start;
+  }
+
+  .pagination {
+    justify-content: center;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
