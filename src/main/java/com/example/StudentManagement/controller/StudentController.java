@@ -10,9 +10,11 @@ import org.springframework.web.bind.annotation.*;
 
 import com.example.StudentManagement.entity.Student;
 import com.example.StudentManagement.service.StudentService;
+import org.springframework.web.bind.annotation.CrossOrigin;
 
 @RestController  //Makes handle REST API
 @RequestMapping("/students") //Sets common URL
+@CrossOrigin(origins = "http://localhost:5173")
 public class StudentController {
 	
 	private final StudentService studentService;
