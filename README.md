@@ -205,4 +205,6 @@ This project was developed as a hands-on learning experience to strengthen my fu
 
 **Developed with Java, React, Spring Boot, and MySQL.** ❤️
 
+Jenkins automatic build testing.
+
 
